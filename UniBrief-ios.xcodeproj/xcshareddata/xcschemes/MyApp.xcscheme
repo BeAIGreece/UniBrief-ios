@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "000000000000000100000000"
-               BuildableName = "MyApp.app"
-               ReferencedContainer = "container:Untitled Project.xcodeproj">
+               BuildableName = "UniBrief-ios.app"
+               ReferencedContainer = "container:UniBrief-ios.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "000000000000000100000000"
-            BuildableName = "MyApp.app"
-            ReferencedContainer = "container:Untitled Project.xcodeproj">
+            BuildableName = "UniBrief-ios.app"
+            ReferencedContainer = "container:UniBrief-ios.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,8 +61,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "000000000000000100000000"
-            BuildableName = "MyApp.app"
-            ReferencedContainer = "container:Untitled Project.xcodeproj">
+            BuildableName = "UniBrief-ios.app"
+            ReferencedContainer = "container:UniBrief-ios.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
