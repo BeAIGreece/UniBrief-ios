@@ -4,6 +4,20 @@ import UserNotifications
 import UIKit
 import WidgetKit
 
+private final class BackgroundRefreshCompletionGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var isCompleted = false
+
+    func complete(_ task: BGTask, success: Bool) {
+        lock.lock()
+        defer { lock.unlock() }
+
+        guard !isCompleted else { return }
+        isCompleted = true
+        task.setTaskCompleted(success: success)
+    }
+}
+
 enum BackgroundRefreshController {
     static let taskIdentifier = "eu.unibrief.app.refresh"
 
@@ -14,13 +28,14 @@ enum BackgroundRefreshController {
                 return
             }
             schedule()
+            let completionGate = BackgroundRefreshCompletionGate()
             let work = Task { @MainActor in
                 let succeeded = await refreshFollowedFeeds()
-                refreshTask.setTaskCompleted(success: succeeded)
+                completionGate.complete(refreshTask, success: succeeded)
             }
             refreshTask.expirationHandler = {
                 work.cancel()
-                refreshTask.setTaskCompleted(success: false)
+                completionGate.complete(refreshTask, success: false)
             }
         }
         if !registered { NSLog("UniBrief: background refresh registration failed.") }
