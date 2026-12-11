@@ -1,0 +1,19 @@
+name: iOS build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app and widget for iOS Simulator
+        run: >-
+          xcodebuild
+          -project "Untitled Project.xcodeproj"
+          -scheme MyApp
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
+          build

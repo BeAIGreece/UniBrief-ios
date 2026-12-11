@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode user state and local workspace data
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+
+# Build products and generated archives
+DerivedData/
+build/
+Products/
+*.app/
+*.appex/
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcarchive/
+*.xcresult/
+
+# Swift Package Manager artifacts
+.build/
+.swiftpm/
+
+# Signing material
+*.mobileprovision
+*.provisionprofile
+*.p12
